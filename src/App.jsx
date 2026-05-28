@@ -44,9 +44,12 @@ export default function App() {
   const flaggedCount = activities.filter((item) => item.is_flagged).length;
 
   const approveActivity = async (id) => {
-    await fetch(`https://breathe-esg-backend.onrender.com/api/approve/${id}/`, {
-      method: "PATCH",
-    });
+    await fetch(
+      `https://breathe-esg-back-491o.onrender.com/api/approve/${id}/`,
+      {
+        method: "PATCH",
+      }
+    );
 
     setActivities((prev) =>
       prev.map((item) =>
@@ -56,9 +59,12 @@ export default function App() {
   };
 
   const rejectActivity = async (id) => {
-    await fetch(`https://breathe-esg-backend.onrender.com/api/reject/${id}/`, {
-      method: "PATCH",
-    });
+    await fetch(
+      `https://breathe-esg-back-491o.onrender.com/api/reject/${id}/`,
+      {
+        method: "PATCH",
+      }
+    );
 
     setActivities((prev) =>
       prev.map((item) =>
@@ -74,12 +80,12 @@ export default function App() {
     formData.append("source_type", sourceType);
     formData.append("file", selectedFile);
 
-    await fetch("https://breathe-esg-backend.onrender.com/api/upload/", {
+    await fetch("https://breathe-esg-back-491o.onrender.com/api/upload/", {
       method: "POST",
       body: formData,
     });
     const res = await fetch(
-      "https://breathe-esg-backend.onrender.com/api/activities/",
+      "https://breathe-esg-back-491o.onrender.com/api/activities/",
       {
         method: "GET",
         headers: {
@@ -97,10 +103,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetch("https://breathe-esg-backend.onrender.com/api/activities/")
+    fetch("https://breathe-esg-back-491o.onrender.com/api/activities/")
       .then((res) => res.json())
       .then((data) => setActivities(data));
-    fetch("https://breathe-esg-backend.onrender.com/api/audits/")
+    fetch("https://breathe-esg-back-491o.onrender.com/api/audits/")
       .then((res) => res.json())
       .then((data) => setAudits(data));
   }, []);
