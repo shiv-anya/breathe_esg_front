@@ -78,12 +78,17 @@ export default function App() {
       method: "POST",
       body: formData,
     });
-
     const res = await fetch(
-      "https://breathe-esg-backend.onrender.com/api/activities/"
+      "https://breathe-esg-backend.onrender.com/api/activities/",
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      }
     );
     const data = await res.json();
-    console.log(data);
     setActivities(data);
 
     setShowModal(false);
