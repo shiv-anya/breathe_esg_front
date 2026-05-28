@@ -44,7 +44,7 @@ export default function App() {
   const flaggedCount = activities.filter((item) => item.is_flagged).length;
 
   const approveActivity = async (id) => {
-    await fetch(`http://127.0.0.1:8000/api/approve/${id}/`, {
+    await fetch(`https://breathe-esg-backend.onrender.com/api/approve/${id}/`, {
       method: "PATCH",
     });
 
@@ -56,7 +56,7 @@ export default function App() {
   };
 
   const rejectActivity = async (id) => {
-    await fetch(`http://127.0.0.1:8000/api/reject/${id}/`, {
+    await fetch(`https://breathe-esg-backend.onrender.com/api/reject/${id}/`, {
       method: "PATCH",
     });
 
@@ -74,12 +74,14 @@ export default function App() {
     formData.append("source_type", sourceType);
     formData.append("file", selectedFile);
 
-    await fetch("http://127.0.0.1:8000/api/upload/", {
+    await fetch("https://breathe-esg-backend.onrender.com/api/upload/", {
       method: "POST",
       body: formData,
     });
 
-    const res = await fetch("http://127.0.0.1:8000/api/activities/");
+    const res = await fetch(
+      "https://breathe-esg-backend.onrender.com/api/activities/"
+    );
     const data = await res.json();
     console.log(data);
     setActivities(data);
@@ -90,10 +92,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/activities/")
+    fetch("https://breathe-esg-backend.onrender.com/api/activities/")
       .then((res) => res.json())
       .then((data) => setActivities(data));
-    fetch("http://127.0.0.1:8000/api/audits/")
+    fetch("https://breathe-esg-backend.onrender.com/api/audits/")
       .then((res) => res.json())
       .then((data) => setAudits(data));
   }, []);
